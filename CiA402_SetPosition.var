@@ -1,0 +1,56 @@
+{ CustomGroupDefinition('82204c9d-c266-459a-ae09-71b191be7438', 'InOutput') }
+{ CustomGroupDefinition('3f48b880-7cc8-4259-b9b2-c22730518d95', 'Input') }
+{ CustomGroupDefinition('0908de5f-7526-4a12-b2c2-28a4dbf3043b', 'Output') }
+{ CustomGroupDefinition('ad095726-88fa-4d1e-afa4-39cd96bca43f', 'Local') }
+{ CustomGroupDefinition('345dd9bb-9b20-44f4-8118-2e7de8da219c', 'Error') }
+{ CustomGroupDefinition('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24', 'Default') }
+
+VAR_IN_OUT
+    CiA402_Axis : CiA402_AxisStruct { CustomGroupReference('82204c9d-c266-459a-ae09-71b191be7438') } {Id('7a7e4363-9b68-4259-a196-b28aba13be40')};
+END_VAR
+
+VAR_INPUT
+    Execute : BOOL { CustomGroupReference('3f48b880-7cc8-4259-b9b2-c22730518d95') } {Id('16a88d3f-1e75-4998-a32f-ac7728d032d8')};
+    Position : LREAL { CustomGroupReference('3f48b880-7cc8-4259-b9b2-c22730518d95') } {Id('4cde95a6-28bc-4cab-9a0a-8cbc311472f6')};
+END_VAR
+
+VAR_OUTPUT
+    Done : BOOL { CustomGroupReference('0908de5f-7526-4a12-b2c2-28a4dbf3043b') } {Id('cce0d09b-7a53-4aea-9241-ab94dda4581c')};
+    Busy : BOOL { CustomGroupReference('0908de5f-7526-4a12-b2c2-28a4dbf3043b') } {Id('b3448ee5-e528-4f79-b8b4-033540fec213')};
+    Error : BOOL { CustomGroupReference('0908de5f-7526-4a12-b2c2-28a4dbf3043b') } {Id('9802c585-0f65-47e1-a27b-06cfa70bdb81')};
+    ErrorID : UINT { CustomGroupReference('0908de5f-7526-4a12-b2c2-28a4dbf3043b') } {Id('3033ff4a-93f1-4043-8de3-ae23b92a755b')};
+END_VAR
+
+VAR
+    R_TRIG_Exe : R_TRIG { CustomGroupReference('ad095726-88fa-4d1e-afa4-39cd96bca43f') } {Id('b7461178-63b5-49a1-ba5d-2797b3317065')};
+    Step : INT { CustomGroupReference('ad095726-88fa-4d1e-afa4-39cd96bca43f') } {Id('ff19f15f-274b-4c02-97be-82a7d3b6271c')};
+    BusError : BOOL { CustomGroupReference('345dd9bb-9b20-44f4-8118-2e7de8da219c') } {Id('a33579c4-e4e7-40f2-8646-6c48c274fd98')};
+    DeviceError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('82ec4685-f07d-4a1a-84ff-a9f9bd9e5e63')};
+    MotionError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('fe9830a3-ef6b-4c4a-8615-32d0407347e0')};
+    iActive : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('a707a15e-84c9-48d4-9939-86ff4b0c4d42')};
+    CurrentMode : INT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('91f1da55-943c-4fa9-a2cb-9e89a343dbdc')};
+    ModeError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('44635084-0d47-4e40-9560-af980851afcf')};
+    HomeMethod : SINT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('ba87d702-5a19-4f06-a021-ed8db2d12c8c')};
+    Y_EC_COE_SdoWriteHomeOffset : Y_EC_COE_SdoWrite { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('d2da7e33-11f3-4ecf-b277-0b2fe573b434')};
+    HomeOffset : DINT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('cd39be94-8597-4b27-a6ab-92d6fca57ac8')};
+    WriteHomeOffset_Done : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('d050c737-405c-414f-ab41-1a73fe686bee')};
+    WriteHomeOffset_Busy : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('ed1b8367-f431-4392-96bb-453af5cfe31e')};
+    WriteHomeOffset_Error : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('64bc4210-d706-427a-b25c-c32bfec5d504')};
+    WriteHomeOffset_ErrorID : UINT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('22bfb321-5bc4-497b-8455-2a2e1935b12f')};
+    HomeMethodIndex : WORD { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('acd27b29-68c1-49c6-882e-410afaf8b0c4')};
+    HomeOffsetIndex : WORD { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('149678e5-1c96-4c5d-8fa6-87ebb9a0bd53')};
+    Y_EC_COE_SdoWriteHomeMethod : Y_EC_COE_SdoWrite { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('d05d63be-f25d-4d9c-86d7-db7a44300137')};
+    WriteHomeMethod_Done : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('8a55cf57-ef2c-4635-8034-e70488660af6')};
+    WriteHomeMethod_Busy : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('9234157d-51e2-4491-9ae7-6e521565b907')};
+    WriteHomeMethod_Error : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('b7b0e509-560e-44ab-8527-a099fe79815e')};
+    WriteHomeMethod_ErrorID : UINT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('4f584375-2a52-47f4-aa0d-f4bc66f36726')};
+    WriteError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('8d05feb5-a57d-4479-b5bc-2a040a153e6a')};
+    WriteHomingParams : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('5e31231b-4096-4c30-853d-fc19b414cfe9')};
+    StationAddress : WORD { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('335d9f8f-9551-4f09-9ce6-f4bd2f2c8157')};
+    NetworkAddress : WORD { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('82ee8327-39a7-4cd3-9bc5-77254e1241fb')};
+    Scaler : LREAL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('e6ec9d4f-b1ed-4e00-997c-9c790bc785ab')};
+    ErrorDuringHoming : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('4c256d7c-a549-49d3-9883-f29f3395c884')};
+    StateError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('612f7a46-d03d-4b3c-87a7-3dd840175602')};
+    InputError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('6a163749-e823-4159-a318-4f6ee9cf653f')};
+    Complete : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('dd44a62e-f551-4e1b-b56e-4e4b8809a2cb')};
+END_VAR

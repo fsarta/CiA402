@@ -1,0 +1,279 @@
+TYPE
+    /************************************************************
+    *                 CiA402 Enumerated Data Types             
+    *                                                           
+    *           These types are used by the function            
+    *           blocks to add readability to the code           
+    *                                                           
+    ************************************************************/
+  
+    // CiA402 State Model States
+    CiA402_StateModel : (
+        NotReady                    := 0, // Not Ready to Switch On
+        Disabled                    := 1, // Switch on Disabled
+        Ready                       := 2, // Ready to Switch On
+        SwitchedOn                  := 3, // Switched On
+        Enabled                     := 4, // Operation Enabled
+        QuickStop                   := 5, // Quick Stop Active
+        FaultReaction               := 6, // Fault Reaction Active
+        Faulted                     := 7  // Fault
+        ) OF SINT;
+
+  
+    // CiA402 Motion Operation Mode
+    CiA402_OPmode : (
+        ProfilePosition             := 1, // PP
+        ProfileVelocity             := 3, // PV
+        ProfileTorque               := 4, // TQ
+        Homing                      := 6, // HM
+        CyclicSynchronousPosition   := 8, // CSP
+        CyclicSynchronousVelocity   := 9  // CSV
+        ) OF SINT;
+
+    // CiA402 HALT Option Codes
+    CiA402_HaltOption : (
+        TorqueDecelClamp            := -3, //Zero-clamp puts the axis in a position loop to maintain the current position
+        QuickDecelClamp             := -2,
+        ProfileDecelClamp           := -1,
+        ProfileDecel                := 1,
+        QuickDecel                  := 2,
+        TorqueDecel                 := 3
+        ) OF INT;
+        
+    // CiA402 QuickStop Option Codes
+    CiA402_QuickStopOption : (
+        DisableImmed                := 0,
+        ProfileDecel                := 1,
+        QuickDecel                  := 2,
+        TorqueDecel                 := 3
+        ) OF INT;
+        
+  /*
+Supported Modes and Mode Numbers
+
+0   - No mode change or no mode assigned
+1   - Profile Position (PP)
+2   - Reserved (continue previous mode)
+3   - Profile Velocity Mode (PV)
+4   - Torque Profile (TQ)
+5   - n/a
+6   - Homing (HM)
+7   - Interpolated Position (IP) 
+8   - Cyclic Sync Position (CSP). This is the DEFAULT MODE for Yaskawa Servos
+9   - Cyclic Sync Velocity (CSV)
+10  - Cyclic Sync Torque    (CST)
+*/      
+        
+    /************************************************************
+    *               PDO Mapping Structures                      
+    *                                                           
+    *           These structures reflect the available          
+    *           EtherCAT interface (PDO map) for the product              
+    *                                                           
+    *           The user may need to edit these                 
+    *           structures to match the product                 
+    *                                                           
+    ************************************************************/
+    
+    // Status information coming from product over EtherCAT
+    PDOData_StatusData : STRUCT
+        ErrorCode               : UINT;     //Index 0x603F
+        StatusWord              : WORD;     //Index 0x6041
+        OperationModeDisplay    : SINT;     //Index 0x6061
+        PositionDemandValue     : DINT;     //Index 0x6062
+        PositionActualValue     : DINT;     //Index 0x6064 [in Pos Reference Units set by units parameters. this is subject to Roll-Over]
+        VelocityDemandValue     : DINT;     //Index 0x606B
+        VelocityActualValue     : DINT;     //Index 0x606C [in Vel Reference units]
+        TorqueActualValue       : INT;      //Index 0x6077 [in Torque Reference Units]
+        OpModeSts_b13           : DINT;     //Index 0x60F4
+        DigitalInputs           : UDINT;    //Index 0x60FD
+        MotorTemperature        : SINT;     //Index 0x2103
+    END_STRUCT
+    
+    // Digital Output Structure. The BitMask defines which of the PhysicalOutputs are enabled
+    PDOData_DigitalOutputs : STRUCT
+        PhysicalOutputs         : UDINT;    //Index 0x60FE:1 // Datatype needs to match the PDO spec'd by the manf
+        BitMask                 : UDINT;    //Index 0x60FE:2 // a value of '1' in the bit location allows control of that bit
+                                            //NOTE: Not currently transferred in the Driver
+    END_STRUCT
+    
+    // Control information going to the product over EtherCAT
+    PDOData_ControlData : STRUCT
+        ModuleCommand           : UDINT;    //Index 0x2010
+        ControlWord             : WORD;     //Index 0x6040
+        ModesOfOperation        : SINT;     //Index 0x6060
+        TargetPosition          : DINT;     //Index 0x607A
+        MaxProfileVelocity      : UDINT;    //Index 0x607F
+        ProfileVelocity         : UDINT;    //Index 0x6081 (not)
+        ProfileAcceleration     : UDINT;    //Index 0x6083 (not)
+        ProfileDeceleration     : UDINT;    //Index 0x6084 (not)
+        DigitalOutputs          : PDOData_DigitalOutputs; // Index 0x60FE:01
+        TargetVelocity          : DINT;     //Index 0x60FF
+        TargetTorque            : INT;      //Index 0x6071, PnB36
+        TorqueSlope             : UDINT;    //Index 0x6087
+        MaxTorque               : UINT;     //Index 0x6072, PnB38
+        PositiveTorqueLimit     : UINT;     //Index 0x60E0
+        NegativeTorqueLimit     : UINT;     //Index 0x60E1
+    END_STRUCT
+
+    // The Main PDO mapping passed into the function blocks
+    CiA402_PDO_Struct : STRUCT
+        ControlData             : PDOData_ControlData;
+        StatusData              : PDOData_StatusData;
+        //No PDO digital outputs in here??
+    END_STRUCT
+
+    /************************************************************
+    *                   CiA402 Structures                       
+    *                                                           
+    *           These structures are used by the function      
+    *           blocks to manage the commands, status and       
+    *           data associated with the device.                
+    *                                                           
+    *           The user must manually map these elements
+    *           into the PDO structures via the CiA402_Driver FB.
+    *                                                           
+    *           Some of these structures also may need to       
+    *           be modified to match the product PDO map.       
+    *                                                           
+    *           Consult the Product User Manual for Operation-Specific
+    *           and Manufacturer-Specific Control and Status functions.
+    *                                                
+    ************************************************************/
+    
+    // Digital IO data passed into the function blocks
+    CiA402_DigitalIO : STRUCT
+        DigitalInputs           : DWORD; // The Driver will need to perform Type Conversions DWORD <--> UDINT
+        DigitalOutputs          : DWORD; 
+        OutputMask              : DWORD;
+    END_STRUCT
+
+    // The CiA402 Control Word for the Axis. 'M' indicates a Mandatory Command
+    CiA402_ControlWordData : STRUCT
+        SwitchOn                : BOOL; // 0- [M] Transition from READY to SWITCHED ON
+        EnableVoltage           : BOOL; // 1- [M] HBB signal - transitions from DISABLED to READY TO SWITCH ON
+        QuickStop               : BOOL; // 2- NOTE: Inverse Polarity for this signal (0 = QuickStop, 1 = Disable QuickStop)
+        EnableOperation         : BOOL; // 3- [M] Transition from SWITCHED ON to OPERATION ENABLED
+
+        // Bits 4-6 are specific to Operation Mode.
+        OpModeCmd_b4            : BOOL; // 4-
+        OpModeCmd_b5            : BOOL; // 5-
+        OpModeCmd_b6            : BOOL; // 6-
+
+        FaultReset              : BOOL; // 7- [M] Transition from FAULTED to SWITCH ON DISABLED
+
+        // Bits 8-9 are specific to Operation Mode
+        OpModeCmd_b8            : BOOL; // 8- Halt
+        OpModeCmd_b9            : BOOL; // 9- ChangeOnSetpoint
+
+        // Bits 10-15 are specific to the Device
+        ManufacturerSpecific1   : BOOL; // 10- Reserved for Manufacturer
+        ManufacturerSpecific2   : BOOL; // 11- P_CL: Enable Positive Torque Limit (object 2404h)
+        ManufacturerSpecific3   : BOOL; // 12- N_CL: Enable Negative Torque Limit (object 2405h)
+        ManufacturerSpecific4   : BOOL; // 13- 
+        ManufacturerSpecific5   : BOOL; // 14-
+        ManufacturerSpecific6   : BOOL; // 15-
+    END_STRUCT
+
+    // The CiA402 Status Word for the Axis. 'M' indicates a Mandatory State
+    CiA402_StatusWordData : STRUCT
+        ReadyToSwitchOn         : BOOL; // 0- [M] Bus power is applied. Not in Safe Torque OFF state. 
+        SwitchedOn              : BOOL; // 1- [M] Bus Power is applied, Not in Safe Torque OFF state. EtherCAT comms in OP state
+        OperationEnabled        : BOOL; // 2- [M] Motor Power is applied, motor has torque
+        Fault                   : BOOL; // 3- [M]
+        VoltageEnabled          : BOOL; // 4- 
+        Quickstop               : BOOL; // 5- NOTE: not all devices support this functionality
+        SwitchOnDisabled        : BOOL; // 6- [M] Control power only, no Bus power, or in Safe Torque OFF state
+        Warning                 : BOOL; // 7- 
+
+        // Bit 8 is specific to the Device
+        ManufacturerSpecific1   : BOOL; // 8- 
+
+        Remote                  : BOOL; // 9- 
+
+        // Bit 10 is specific to Operation Mode
+        OpModeSts_b10           : BOOL; // 10- TargetReached
+
+        InternalLimitActive     : BOOL; // 11-
+
+        // Bits 12-13 are specific to Operation Mode
+        OpModeSts_b12           : BOOL; // 12- Mandatory for Cyclic Synchronous modes. SetPointAcknowledge
+        OpModeSts_b13           : BOOL; // 13- Following Error
+
+        // Bits 14-15 are specific to the Device
+        ManufacturerSpecific2   : BOOL; // 14- 
+        ManufacturerSpecific3   : BOOL; // 15- 
+    END_STRUCT
+
+    // CiA402 Motion Function Block Command Structure
+    CiA402_FBCmd : STRUCT
+        ServoOn         : BOOL; // Enable the Servo
+        Halt            : BOOL; // Stop the servo motion while energized
+        AlarmReset      : BOOL; // Reset Alarms
+        ModeChangeReq   : BOOL; // Mode Change Request
+        Abort           : BOOL; // Abort moves in progress
+        Stop            : BOOL; // Stop moves in progress
+    END_STRUCT;
+    
+   // CiA402 Motion Function Block Status Structure
+    CiA402_FBSts : STRUCT
+        MotionActive            : BOOL; // A motion block is currently active
+        HomingActive            : BOOL; // A Homing block is currently active
+        StoppingActive          : BOOL; // CiA402_Stop is currently active.
+    END_STRUCT
+
+    // Rolls up all the interface information available for a CiA402 Axis 
+    CiA402_AxisInfo : STRUCT
+        StationAddress          : WORD; // might be same as Node/Module?
+        CommsOK                 : BOOL; // EtherCAT connection to the device is in OP state 
+        State                   : INT;  // enum_CiA402_StateModel - The current CiA402 state.
+        ModeOfOperation_Req     : SINT; // Requested Operation Mode
+        ModeOfOperation_Cur     : SINT; // Current Operation Mode
+        ControlWord             : CiA402_ControlWordData;
+        StatusWord              : CiA402_StatusWordData;
+        Digital_IO              : CiA402_DigitalIO;
+        FBCmd                   : CiA402_FBCmd;
+        FBSts                   : CiA402_FBSts;
+        UnitNumerator           : UDINT; // Numerator for determining User Units. Typically Motor Resolution [cts/rev]
+        UnitDenominator         : UDINT; // Denominator for determining User Units. [Whole User Units / turn of OutputShaft]
+        UnitResolution          : UINT;  // Number of decimal places available for the user unit. ex: 3 allows 0.001mm to be entered
+        UnitGearRatioNum        : UINT;  // Numerator of ratio between motor and Output Shaft ex: Motor Turns, Output Gear Teeth
+        UnitGearRatioDenom      : UINT;  // Denominator of ratio between motor and Output Shaft ex: Output Shaft Turns, Input Gear Teeth
+        UnitTorqueNum           : UDINT;  // Numerator for Torque Units [%rated]. Note that max ratio = 1/1, min ratio = 1/256.
+        UnitTorqueDenom         : UDINT;  // Denominator for Torque Units [%rated]
+        UnitTorqueResolution    : UINT; // Number of decimal places available for the torque user unit. ex: 1 allows 0.1%rated to be entered
+        MaxSpeed                : LREAL; // Maximum allowable speed for the motor in PROFILE modes. [user units]
+        InPositionWindow_Cmd    : LREAL; /* This window used by _MoveRelative and _MoveAbsolute when motion is commanded to start.
+                                                If the difference between the Target and Actual position is within this window,
+                                                then the FB will assume the move has started regardless of the state of the 
+                                                AtTargetPosition input from the device (status word bit 10). There is a chance that
+                                                the FB will report DONE prematurely, but only slightly so. Without this window, the FB
+                                                might get stuck BUSY. 
+                                                */
+        InVelocityWindow_Cmd    : LREAL; /* This window used by _MoveVelocity and _MoveStop when motion is commanded to start.
+                                                If the difference between the Target and Actual velocity is within this window,
+                                                then the FB will assume the move has started regardless of the state of the 
+                                                AtTargetVelocity input from the device (status word bit 10). There is a chance that
+                                                the FB will report DONE prematurely, but only slightly so. Without this window, the FB
+                                                might get stuck BUSY. 
+                                                */
+        PosTorqueLimit          : LREAL; // Maximum allowable torque in Pos direction. [torque user units]
+        NegTorqueLimit          : LREAL; // Maximum allowable torque in Neg direction. [torque user units]
+        MaxTorque               : LREAL;
+        SpeedLimit              : LREAL; // Speed Limit used during Profile Torque Mode.
+        TorqueRamp              : LREAL; // Ramp rate when operating in Profile Torque MOde
+    END_STRUCT
+
+     // The main structure for a CiA402 Axis 
+    CiA402_AxisStruct : STRUCT
+        AxisInfo                : Yt_AxisInfo; // from Y_DataTypes_Toolbox: Y_DT_AxisDataTypes
+                                               // Position Scaler is set inside this structure
+                                               // User needs to initialize 'CiA402_Axis'.AxisInfo.DriveConversion.PosScale somewhere
+                                               // in the program. [Servopack Pos Reference Units / user units] i.e. [.001deg / deg]
+  
+        AxisInfo_CiA402         : CiA402_AxisInfo;
+    END_STRUCT
+
+
+
+END_TYPE

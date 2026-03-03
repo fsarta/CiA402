@@ -1,0 +1,72 @@
+{ CustomGroupDefinition('82204c9d-c266-459a-ae09-71b191be7438', 'InOutput') }
+{ CustomGroupDefinition('3f48b880-7cc8-4259-b9b2-c22730518d95', 'Input') }
+{ CustomGroupDefinition('0908de5f-7526-4a12-b2c2-28a4dbf3043b', 'Output') }
+{ CustomGroupDefinition('ad095726-88fa-4d1e-afa4-39cd96bca43f', 'Local') }
+{ CustomGroupDefinition('345dd9bb-9b20-44f4-8118-2e7de8da219c', 'Error') }
+{ CustomGroupDefinition('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24', 'Default') }
+
+VAR_IN_OUT
+    CiA402_Axis : CiA402_AxisStruct { CustomGroupReference('82204c9d-c266-459a-ae09-71b191be7438') } {Id('7a7e4363-9b68-4259-a196-b28aba13be40')};
+END_VAR
+
+VAR_INPUT
+    Execute : BOOL { CustomGroupReference('3f48b880-7cc8-4259-b9b2-c22730518d95') } {Id('16a88d3f-1e75-4998-a32f-ac7728d032d8')};
+    QuickStopDecel : LREAL := LREAL#01.0 { CustomGroupReference('3f48b880-7cc8-4259-b9b2-c22730518d95') } {Id('46d0d12b-9415-4f3d-8a96-f6de40cfdf99')};
+    QuickStopMethod : INT := INT#2 { CustomGroupReference('3f48b880-7cc8-4259-b9b2-c22730518d95') } {Id('7e0f9b4d-7c57-4435-ade1-20dc51ea0a26')};
+    HaltMethod : INT := INT#2 { CustomGroupReference('3f48b880-7cc8-4259-b9b2-c22730518d95') } {Id('6d0c5289-49d0-43fb-9c6f-255cd7798d0c')};
+    MaxTorque : LREAL := LREAL#800.0 { CustomGroupReference('3f48b880-7cc8-4259-b9b2-c22730518d95') } {Id('f9f9d281-a2ca-448d-882e-6dfeddd2aed8')};
+END_VAR
+
+VAR_OUTPUT
+    Done : BOOL { CustomGroupReference('0908de5f-7526-4a12-b2c2-28a4dbf3043b') } {Id('cce0d09b-7a53-4aea-9241-ab94dda4581c')};
+    Busy : BOOL { CustomGroupReference('0908de5f-7526-4a12-b2c2-28a4dbf3043b') } {Id('b3448ee5-e528-4f79-b8b4-033540fec213')};
+    Error : BOOL { CustomGroupReference('0908de5f-7526-4a12-b2c2-28a4dbf3043b') } {Id('9802c585-0f65-47e1-a27b-06cfa70bdb81')};
+    ErrorID : UINT { CustomGroupReference('0908de5f-7526-4a12-b2c2-28a4dbf3043b') } {Id('3033ff4a-93f1-4043-8de3-ae23b92a755b')};
+END_VAR
+
+VAR
+    R_TRIG_Exe : R_TRIG { CustomGroupReference('ad095726-88fa-4d1e-afa4-39cd96bca43f') } {Id('b7461178-63b5-49a1-ba5d-2797b3317065')};
+    Step : INT { CustomGroupReference('ad095726-88fa-4d1e-afa4-39cd96bca43f') } {Id('ff19f15f-274b-4c02-97be-82a7d3b6271c')};
+    BusError : BOOL { CustomGroupReference('345dd9bb-9b20-44f4-8118-2e7de8da219c') } {Id('a33579c4-e4e7-40f2-8646-6c48c274fd98')};
+    MotionError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('fe9830a3-ef6b-4c4a-8615-32d0407347e0')};
+    iActive : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('a707a15e-84c9-48d4-9939-86ff4b0c4d42')};
+    CurrentMode : INT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('91f1da55-943c-4fa9-a2cb-9e89a343dbdc')};
+    ModeError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('44635084-0d47-4e40-9560-af980851afcf')};
+    WriteError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('8d05feb5-a57d-4479-b5bc-2a040a153e6a')};
+    StationAddress : WORD { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('335d9f8f-9551-4f09-9ce6-f4bd2f2c8157')};
+    NetworkAddress : WORD { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('82ee8327-39a7-4cd3-9bc5-77254e1241fb')};
+    ScaleFactor : LREAL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('e6ec9d4f-b1ed-4e00-997c-9c790bc785ab')};
+    ReadError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('77d5277f-3cab-4792-b65e-a80042e14918')};
+    StateError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('089508bd-66ca-4a71-afe8-f16444c7078b')};
+    InputError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('1af558f3-7783-467e-b2e7-dd83840f501a')};
+    PrmValueTooBigError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('3c338a26-1b45-43ab-af90-33d83d413daf')};
+    WriteParams : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('3c3ac01f-57c6-490d-9351-68753e059a26')};
+    Y_EC_COE_SdoWriteQuickOptions : Y_EC_COE_SdoWrite { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('db574039-20ce-4a03-9e43-4ed450f99791')};
+    Y_EC_COE_SdoWriteHaltOptions : Y_EC_COE_SdoWrite { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('70fa7568-a0e5-4ff5-9df7-18f4f2852497')};
+    Y_EC_COE_SdoWriteMaxTorque : Y_EC_COE_SdoWrite { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('2b3edfb1-44bc-4d5c-be01-133677a50bb4')};
+    Y_EC_COE_SdoWriteQuickDecel : Y_EC_COE_SdoWrite { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('b4cc578f-6d62-4e07-93a4-d42cd73497d0')};
+    Scaler : REAL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('10e274e8-62ef-4d82-a023-1f939173f771')};
+    QuickStopValue : UDINT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('a78d6a03-e546-42c1-a4fd-b4cf389cdca4')};
+    MaxDecelRate : UDINT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('23cb0b18-c649-4d05-824f-6612da4fb0e0')};
+    WriteQuickDecel_Done : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('9c48db6c-d3a8-4ae7-9df6-06edc0bb25d0')};
+    WriteQuickDecel_Busy : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('13ad25d7-b1e5-4b14-bfa7-f33df8b85327')};
+    WriteQuickDecel_Error : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('b570e867-4b45-4d5d-bfc7-bdcd6cf0b7f9')};
+    WriteQuickDecel_ErrorID : UINT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('25b6bb30-f104-4fe4-952e-40e461d09bc5')};
+    WriteQuickOptions_Done : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('f6bd41b8-f7f3-4f2a-966b-5589f0db84e7')};
+    WriteQuickOptions_Busy : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('2fdb2d27-9fc0-4357-be57-b471fff48660')};
+    WriteQuickOptions_Error : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('d2fd90cd-d52a-4e49-8901-c9eb31967100')};
+    WriteQuickOptions_ErrorID : UINT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('c0a50fdf-9702-4b3c-835a-1bb98ddc5158')};
+    WriteHaltOptions_Done : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('6633bad5-8c34-4009-9507-f985d74e4e56')};
+    WriteHaltOptions_Busy : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('a790268b-3f91-4e38-b696-6b6bd608d281')};
+    WriteHaltOptions_Error : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('bd008b6d-0eed-49e7-b2dc-a8970e7f60f3')};
+    WriteHaltOptions_ErrorID : UINT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('67397f67-e5a1-47b5-a18e-3085c838d56e')};
+    Complete : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('8df97134-9d12-4cb4-862c-9ec37d7c6540')};
+    MaxProfileVelocity : UDINT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('941461ae-2087-4997-9b28-9faced395ae9')};
+    WriteMaxTorque_Done : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('66dcfd1b-55ea-4432-abcc-226407ff6642')};
+    WriteMaxTorque_Busy : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('4f30e803-3d22-450e-b717-71ed67d5c445')};
+    WriteMaxTorque_Error : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('0f1a9b2c-e42d-4049-9022-2b1de40ebe7b')};
+    WriteMaxTorque_ErrorID : UINT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('2de4167e-7e8c-4f1f-9158-f0d940a48193')};
+    TorqueScaler : REAL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('90e3d121-2156-4ba1-89a8-a77a38956e16')};
+    MaxTorqueValue : UINT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('9788bb9b-40d9-4574-82c8-f62ebd9478e8')};
+    MaximumTorque : UINT { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('d710a093-7f6b-4ef0-9e4d-03fde6d11e7d')};
+END_VAR

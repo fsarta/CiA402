@@ -1,0 +1,48 @@
+{ CustomGroupDefinition('d1e77ebd-4ba0-44d9-9501-d5db6cc62d93', 'InOutput') }
+{ CustomGroupDefinition('b535257d-4783-436f-b340-3e3ee28d1182', 'Input') }
+{ CustomGroupDefinition('e2cf7dd4-0ea0-444e-9d2d-42b2227165e0', 'Output') }
+{ CustomGroupDefinition('9e3ff2f6-e6ae-4420-896d-3bb49f21e9b5', 'Local') }
+{ CustomGroupDefinition('770169fc-74c2-46c2-b8ff-2d481dffb1ca', 'Error') }
+{ CustomGroupDefinition('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24', 'Default') }
+
+VAR_IN_OUT
+    CiA402_Axis : CiA402_AxisStruct { CustomGroupReference('d1e77ebd-4ba0-44d9-9501-d5db6cc62d93') } {Id('874159b7-909d-41b0-b973-f26d576c1a12')};
+END_VAR
+
+VAR_INPUT
+    Execute : BOOL { CustomGroupReference('b535257d-4783-436f-b340-3e3ee28d1182') } {Id('919f9ca7-e877-42f3-bdaf-bf50f2bc4b5d')};
+    Torque : REAL { CustomGroupReference('b535257d-4783-436f-b340-3e3ee28d1182') } {Id('980564ab-59c3-444d-af7f-75d4b6170289')};
+    TorqueRamp : REAL := REAL#100.0 { CustomGroupReference('b535257d-4783-436f-b340-3e3ee28d1182') } {Id('6e365890-525c-489f-a778-3f1f58e19c0f')};
+    Velocity : REAL { CustomGroupReference('b535257d-4783-436f-b340-3e3ee28d1182') } {Id('a72f224a-c601-48e1-a674-ddee1be7591f')};
+    Acceleration : REAL { CustomGroupReference('b535257d-4783-436f-b340-3e3ee28d1182') } {Id('b475b1e0-ea06-48f2-a012-a53bb8e2a15f')};
+    Deceleration : REAL { CustomGroupReference('b535257d-4783-436f-b340-3e3ee28d1182') } {Id('0c127ba4-fc37-4d67-a33a-c92aa25fa640')};
+END_VAR
+
+VAR_OUTPUT
+    AtTorque : BOOL { CustomGroupReference('e2cf7dd4-0ea0-444e-9d2d-42b2227165e0') } {Id('5999b7da-ea88-405b-b3b3-d3f7b38f1639')};
+    Busy : BOOL { CustomGroupReference('e2cf7dd4-0ea0-444e-9d2d-42b2227165e0') } {Id('bd1d756c-21a9-456a-9448-702ce8ab0c0b')};
+    Active : BOOL { CustomGroupReference('e2cf7dd4-0ea0-444e-9d2d-42b2227165e0') } {Id('bb5c746c-abff-4724-ad6e-18d46b4ff05c')};
+    CommandAborted : BOOL { CustomGroupReference('e2cf7dd4-0ea0-444e-9d2d-42b2227165e0') } {Id('af853ae1-9124-41d3-ad8e-c9ccbc9ea569')};
+    Error : BOOL { CustomGroupReference('e2cf7dd4-0ea0-444e-9d2d-42b2227165e0') } {Id('3d6bd7d4-b77b-41c3-a0a7-ec864eec93d2')};
+    ErrorID : UINT { CustomGroupReference('e2cf7dd4-0ea0-444e-9d2d-42b2227165e0') } {Id('1a4ef434-53de-43f3-ae09-bb3f31d40213')};
+END_VAR
+
+VAR
+    R_TRIG_Exe : R_TRIG { CustomGroupReference('9e3ff2f6-e6ae-4420-896d-3bb49f21e9b5') } {Id('af53886e-d704-40f8-8bd3-11309e407369')};
+    Step : INT { CustomGroupReference('9e3ff2f6-e6ae-4420-896d-3bb49f21e9b5') } {Id('d47748a0-458d-4aa6-b912-4377c404a2c3')};
+    iActive : BOOL { CustomGroupReference('9e3ff2f6-e6ae-4420-896d-3bb49f21e9b5') } {Id('1f35ea2c-2087-436b-92bc-6f385cee7428')};
+    Complete : BOOL { CustomGroupReference('9e3ff2f6-e6ae-4420-896d-3bb49f21e9b5') } {Id('75d17837-480e-4574-89c5-60f8fce0c0f6')};
+    BusError : BOOL { CustomGroupReference('770169fc-74c2-46c2-b8ff-2d481dffb1ca') } {Id('652fa7f8-66b8-47e5-9f38-c5388b74ca4c')};
+    IgnoreAbort : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('a523d650-5455-4f10-a036-139f7d83b3b6')};
+    StateError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('4bf910b6-94e3-4066-a78d-aa17f8cdb962')};
+    ModeError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('57a0c9dc-9b3f-4250-9e2d-cc82f48c8841')};
+    MotionError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('040a2737-4505-49b6-8499-8bac688ffea0')};
+    InputError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('fb893452-a503-4c39-933a-271507d820e7')};
+    Scaler : LREAL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('e1a8517f-2777-4776-bc8d-4a2a515ea2f5')};
+    StationAddress : WORD { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('60af241f-51da-41c9-afdf-fb1c1f340882')};
+    NetworkAddress : WORD { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('0a81578c-4b9d-4d48-b37f-706514d2aba5')};
+    DeviceError : BOOL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('a82b0b7a-c184-4c87-ae19-3c5c4a57fc27')};
+    TorqueScaler : LREAL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('ca2be07d-e6e1-4294-94fe-466034e6d817')};
+    TorqueWindow : REAL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('99ba34c7-569a-453f-888c-3f4d33ac4bc5')};
+    TorqueTarget : REAL { CustomGroupReference('fb84caa8-36a3-47d9-8bf0-95ff0e8a7b24') } {Id('071c3042-25b9-49fd-b29a-64b48513b82d')};
+END_VAR
